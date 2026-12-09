@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ising2d"
+dynamic = ["version"]
+description = "2D Ising model: Metropolis sampler and Bayesian inference of (J, T)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Kaitlyn Khalawan" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "matplotlib>=3.5",
+    "emcee>=3.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+ising2d = "ising2d.cli:main"
+ising2d-binder = "ising2d.cli:binder_main"
+ising2d-figures = "ising2d.cli:figures_main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ising2d.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/ising2d/tests"]
